@@ -32,6 +32,7 @@ import { useThemeMode } from '@/components/providers/AppProviders';
 import { QrScannerModal } from './QrScannerModal';
 import { UserManualModal } from './UserManualModal';
 import { SusEvaluationModal } from './SusEvaluationModal';
+import { ProductionTargetsPanel } from './acrpf/ProductionTargetsPanel';
 
 const SIDEBAR_STORAGE_KEY = 'reeftrack_sidebar_collapsed';
 
@@ -437,7 +438,7 @@ export function WorkspaceShell({
 
           {/* Full-Width Fluid Workspace Canvas */}
           <main id="main-content" className="flex-1 min-w-0 p-4 sm:p-6 xl:px-8 xl:py-7">
-            <div className="mx-auto w-full max-w-[1640px]">{children}</div>
+            <div className="mx-auto w-full max-w-[1640px]">{activeTab === 'overview' && <ProductionTargetsPanel />}{children}</div>
           </main>
         </div>
 

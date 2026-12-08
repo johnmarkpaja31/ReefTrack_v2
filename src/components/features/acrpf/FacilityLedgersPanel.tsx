@@ -15,6 +15,7 @@ import { AcrpfWorkbookImportModal } from './AcrpfWorkbookImportModal';
 import { BrickLedgerSubTab } from './subtabs/BrickLedgerSubTab';
 import { ClayRtpSubTab } from './subtabs/ClayRtpSubTab';
 import { PhysicalAuditsSubTab } from './subtabs/PhysicalAuditsSubTab';
+import { ProductionTargetsPanel } from './ProductionTargetsPanel';
 
 export function FacilityLedgersPanel({ readOnly = false }: { readOnly?: boolean }) {
   const [subTab, setSubTab] = useState('bricks');
@@ -87,6 +88,8 @@ export function FacilityLedgersPanel({ readOnly = false }: { readOnly?: boolean 
           </div>
         )}
       </div>
+
+      <ProductionTargetsPanel />
 
       {/* Live Inventory KPI Strip */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">

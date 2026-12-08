@@ -173,6 +173,7 @@ model User {
   brickDispatches        BrickDispatch[]
   physicalAudits         PhysicalInventoryAudit[]
   staffSchedulesUpdated  StaffRotationSchedule[]
+  productionTargetSnapshots ProductionTargetSnapshot[]
 
   @@index([role, accountStatus])
 }
@@ -638,4 +639,14 @@ model StaffRotationSlot {
 
   @@unique([scheduleId, taskCategory, dayOfWeek])
   @@index([scheduleId, dayOfWeek])
+}
+
+model ProductionTargetSnapshot {
+  id               String   @id @default(cuid())
+  sourceKey        String   @unique
+  sourceTitle      String
+  data             Json
+  associatedUserId String?
+  importedAt       DateTime @default(now())
+  associatedUser   User?    @relation(fields: [associatedUserId], references: [id], onDelete: SetNull)
 }

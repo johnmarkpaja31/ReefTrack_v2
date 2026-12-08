@@ -38,6 +38,7 @@ import { UserManualModal } from '@/components/features/UserManualModal';
 import { SusEvaluationModal } from '@/components/features/SusEvaluationModal';
 import { ChangePasswordCard } from '@/components/features/ChangePasswordCard';
 import { TechnicianShopFloorDeck } from '@/components/features/acrpf/TechnicianShopFloorDeck';
+import { ProductionTargetsPanel } from '@/components/features/acrpf/ProductionTargetsPanel';
 import { useThemeMode } from '@/components/providers/AppProviders';
 import { exportReefTrackPdf, type PdfBatchRow, type PdfDeploymentRow } from '@/lib/pdf-export';
 import { BATCH_STATUS_META, formatDateTime } from '@/lib/utils';
@@ -238,6 +239,8 @@ export default function StudentTechnicianWorkspacePage() {
                 </Card>
               ))}
             </div>
+
+            <ProductionTargetsPanel />
 
             {/* Today's ACRPF Shift Roster & 1-Tap Shop-Floor Loggers (Offline-Resilient) */}
             <TechnicianShopFloorDeck onQrCreated={(code) => setQrBatchCode(code)} />
