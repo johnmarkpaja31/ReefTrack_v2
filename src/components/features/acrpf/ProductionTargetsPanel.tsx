@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from '@/components/ui/card';
+import { SharedInventoryPanel } from './SharedInventoryPanel';
 
 type Order = { name: string; start: string; end: string; target: number; actual: number };
 type Snapshot = {
@@ -49,6 +50,7 @@ export function ProductionTargetsPanel() {
   const days = last - first + 1;
 
   return (
+    <>
     <Card className="mb-5">
       <CardContent className="space-y-4 p-4 sm:p-5">
         <div>
@@ -115,5 +117,7 @@ export function ProductionTargetsPanel() {
         <p className="text-xs text-muted-foreground">Source note (retained for context, not used to override completed order rows): {data.sourceNote}</p>
       </CardContent>
     </Card>
+    <SharedInventoryPanel />
+    </>
   );
 }
